@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta name="viewport" content="initial-scale=1.0, user-scalable=no">
+	<meta charset="utf-8">
+	<title>Marker Clustering</title>
+	<style>
+		html, body {
+			height: 100%;
+			margin: 0;
+			padding: 0;
+		}
+		#content {
+			margin: 20px auto;
+			width: 96%;
+		}
+		#app, #map {
+			width: 100%;
+			height: 100%;
+		}
+		.h100 {
+			height: 100%;
+		}
+		.full-box {
+			width: 100%;
+			height: 100%;
+		}
+		.autocomplete-box {
+			width: 60%!important;position: relative;float: left;z-index: 9;margin: .5rem 0 0 1rem;padding: .5rem;border: none;box-shadow: 1px 1px 1px 0 #aaa;background: white!important;
+		}
+		.autocomplete-box:hover, .autocomplete-box:focus {
+			outline: none!important;
+			box-shadow: 1px 1px 1px 0 #aaa!important;
+		}
+
+		.fs18px {
+			font-size: 18px;
+		}
+		.fs16px {
+			font-size: 16px;
+		}
+		.fs15px {
+			font-size: 15px;
+		}
+		.red-d20 {
+			color: #d20200;
+		}
+		.sort-by-label {
+			padding-top: .4rem;
+			float: left;
+		}
+		.sort-select {
+			appearance: none;
+			-webkit-appearance: none;
+			-moz-appearance: none;
+			padding: .5rem 2rem .5rem 0;
+			margin: 0 .5rem;
+			font-size: 16px;
+			background: transparent;
+			border-radius: 0;
+			border: none;
+			border-bottom: 2px solid black;
+			background-image: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBzdGFuZGFsb25lPSJubyI/PjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIgImh0dHA6Ly93d3cudzMub3JnL0dyYXBoaWNzL1NWRy8xLjEvRFREL3N2ZzExLmR0ZCI+PHN2ZyB0PSIxNTA1ODk2ODY2MDQ1IiBjbGFzcz0iaWNvbiIgc3R5bGU9IiIgdmlld0JveD0iMCAwIDE5MDIgMTAyNCIgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHAtaWQ9IjcxMzIiIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNTkuNDM3NSIgaGVpZ2h0PSIzMiI+PGRlZnM+PHN0eWxlIHR5cGU9InRleHQvY3NzIj48L3N0eWxlPjwvZGVmcz48cGF0aCBkPSJNMCAwIDE5MDEuNzE0Mjg2IDAgOTUwLjg1NzE0MyAxMDI0IiBwLWlkPSI3MTMzIj48L3BhdGg+PC9zdmc+);
+			background-position: 100% center;
+			background-repeat: no-repeat;
+			background-size: .7rem;
+		}
+		.cards .card {
+			width: 100%;
+		}
+		.cards .card .card-item .card-img {
+			height: 260px;
+		}
+		.cards .card .card-item .card-img img {
+			max-height: 260px;
+		}
+		.cards .card .card-item .card-meta {
+			height: 100px;
+			font-size: 14px;
+		}
+		@media (max-width: 420px) {
+			.cards { padding-top: 1rem; }
+			.cards .card { width: 100%; padding: .5rem .5rem 0 .5rem; }
+			.cards .card .card-item .card-img { height: auto; padding: 0 1rem; }
+			.cards .card .card-item .card-img img { max-height: 100%; max-width: 100%; width: 100%; }
+			.cards .card .card-item .card-meta { min-height: 80px; }
+		}
+		@media (min-width: 421px) and (max-width: 660px) {
+			.cards { padding-top: 1rem; }
+			.cards .card { width: 100%; padding: .5rem .5rem 0 .5rem; }
+			.cards .card .card-item .card-img { height: auto; }
+			.cards .card .card-item .card-img img { max-height: 400px; max-width: 100%; }
+			.cards .card .card-item .card-meta { min-height: 80px; }
+		}
+		@media (min-width: 661px) and (max-width: 767px) {
+			.cards .card { width: 50%; }
+			.cards .card .card-item .card-img { height: 260px; }
+			.cards .card .card-item .card-img img { max-height: 260px; max-width: 100%; }
+			.cards .card .card-item .card-meta { height: 100px; }
+		}
+		@media (min-width: 768px) and (max-width: 991px) {
+			.cards .card { width: 50%; }
+			.cards .card .card-item .card-img { height: 200px; }
+			.cards .card .card-item .card-img img { max-height: 200px; max-width: 100%; }
+			.cards .card .card-item .card-meta { height: 100px; }
+		}
+		@media (min-width: 992px) and (max-width: 1200px) {
+			.cards .card { width: 50%; }
+			.cards .card .card-item .card-img { height: 240px; }
+			.cards .card .card-item .card-img img { max-height: 240px; max-width: 100%; }
+			.cards .card .card-item .card-meta { height: 100px; }
+		}
+		@media (min-width: 1201px) and (max-width: 1600px) {
+			.cards .card { width: 33.33%; }
+			.cards .card .card-item .card-img { height: 250px; }
+			.cards .card .card-item .card-img img { max-height: 250px; max-width: 100%; }
+			.cards .card .card-item .card-meta { height: 100px; }
+		}
+		@media (min-width: 1601px) {
+			.cards .card { width: 25%; }
+			.cards .card .card-item .card-img { height: 200px; }
+			.cards .card .card-item .card-img img { max-height: 200px; max-width: 100%; }
+			.cards .card .card-item .card-meta { height: 100px; }
+		}
+		.gm-style .gm-style-iw {
+			font-weight: 400;
+			text-align: center;
+		}
+	</style>
+	<link href="//cdn.shopify.com/s/files/1/2313/5123/t/12/assets/icomoon.css" rel="stylesheet" type="text/css" media="all">
+	<link href="//cdn.shopify.com/s/files/1/2313/5123/t/12/assets/ace.min.css" rel="stylesheet" type="text/css" media="all">
+	<script src="//cdn.shopify.com/s/files/1/2313/5123/t/12/assets/jquery.min.js"></script>
+	<script src="//cdn.shopify.com/s/files/1/2313/5123/t/12/assets/lodash.min.js"></script>
+	<script src="//cdn.shopify.com/s/files/1/2313/5123/t/12/assets/vue.min.js"></script>
+	<script src="//cdn.shopify.com/s/files/1/2313/5123/t/12/assets/markerclusterer.min.js"></script>
+	<script src="//cdn.shopify.com/s/files/1/2313/5123/t/12/assets/vue-google-maps.min.js"></script>
+	<!-- <script src="https://developers.google.com/maps/documentation/javascript/examples/markerclusterer/markerclusterer.js"></script><script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAm0kasg0R6kxbYJDXFDTZGcclAOgRN_XU&callback=initMap"></script> -->
+	<!-- <script src="//cdn.rawgit.com/mahnunchik/markerclustererplus/2.1.4/dist/markerclusterer.min.js"></script>
+	<script src="//cdn.jsdelivr.net/npm/vue2-google-maps@0.8.4/dist/vue-google-maps.js"></script> -->
+</head>
+<body>
+<div id="app" class="clearfix">
+	<div class="col col-6 h100" style="overflow-y: scroll;">
+		<div class="col col-12 border-box p2">
+			<input class="input p1 col col-8" type="text" v-model="query" style="padding: .7rem .5rem">
+			<a class="btn btn-outline col col-4 center" @click="searchQuery">Search</a>
+		</div>
+		<div class="col col-12 border-box p2">
+			<span class="pb1">
+				<span class="sort-by-label">Price: </span>
+				<input type="text" v-model="filter.price.min" @change="searchQuery" style="width: 4rem;border: none;border-bottom: 2px solid black;font-size: 18px;padding: .5rem">
+				<span>-</span>
+				<input type="text" v-model="filter.price.max" @change="searchQuery" style="width: 4rem;border: none;border-bottom: 2px solid black;font-size: 18px;padding: .5rem">
+			</span>
+			<a class="btn btn-outline center" @click="searchQuery">Filter</a>
+		</div>
+		<div class="col col-12 border-box p2">
+			<span class="pb1">
+				<span class="sort-by-label">Sort by: </span>
+				<select class="sort-select" v-model="sortBy" @change="sortProducts">
+					<option :value="opt" v-for="opt in sorts">{{ opt }}</option>
+				</select>
+			</span>
+		</div>
+		<div class="col col-12 border-box cards">
+			<div class="col border-box px1 pt3 card" :id="item.fields.id" v-for="(item, index) in products" v-if="index < hits * page">
+				<a class="col col-12 border-box card-link" :href="'https:akcy.myshopify.com/products/' + item.fields.handle" target="_blank">
+					<div class="col col-12 border-box flex flex-wrap content-between card-item">
+						<div class="col col-12 border-box px3 flex items-center justify-center card-img">
+							<img :src="item.fields.image | fixImg">
+						</div>
+						<div class="col col-12 border-box pt1 flex flex-wrap content-start card-meta">
+							<div class="col-12 center black hover-underline fs18px">{{ item.fields.title }}</div>
+							<div class="col-12 center black">
+								<span class="fs15px">{{ item.fields.price_min | money }}</span>
+								<span class="pl2 gray" v-if="item.fields.specification.length > 0">MultiSize</span>
+								<span class="pl2 gray" v-for="(va, ind) in item.specification" v-else>
+									<span v-if="ind > 0">, </span><span>{{ va }}</span>
+								</span>
+							</div>
+							<div class="col-12 center" v-if="item.id != 11577373516">
+								<span class="red-d20">Rent from {{ item.fields.price_min | rentPrice }} / month</span>
+							</div>
+						</div>
+					</div>
+				</a>
+			</div>
+			<div class="col col-12 border-box py4 center" v-if="productsCount <= 0">No More ...</div>
+		</div>
+		<div class="col col-12 border-box p2 center" v-if="productsCount > hits">
+			<a class="m1 btn btn-outline px3" @click="loadMore" v-if="page < pageCount">Load more</a>
+			<a class="m1 btn regular" v-else>No more</a>
+		</div>
+	</div>
+	<div class="col col-6 h100">
+		<div id="map">
+			<g-autocomplete class="autocomplete-box" @place_changed="setPlace"></g-autocomplete>
+			<g-map class="full-box" ref="amap" :options="options" :zoom="zoom" :center="center" @zoom_changed="updateZoom" @center_changed="updateCenter" @dragend="atDragend">
+				<g-cluster>
+					<g-info-window :options="infoWin.opts" :position="infoWin.pos" :opened="infoWin.open" @closeclick="infoWin.open=false"><div v-html="infoWin.content"></div></g-info-window>
+					<g-marker v-for="(m, i) in markers" :key="i" :position="m.position" :label="m.label" :clickable="true" :draggable="false" @click="toggleInfoWindow(m, i)" @mouseover="overMarker(m.id)" @mouseout="outMarker(m.id)"></g-marker>
+				</g-cluster>
+			</g-map>
+		</div>
+	</div>
+</div>
+<script>
+Vue.use(VueGoogleMaps, {
+	load: {
+		key: 'AIzaSyAm0kasg0R6kxbYJDXFDTZGcclAOgRN_XU',
+		libraries: 'places'
+	},
+	// Demonstrating how we can customize the name of the components
+	installComponents: false
+})
+document.addEventListener('DOMContentLoaded', function() {
+	Vue.component('g-map', VueGoogleMaps.Map)
+	Vue.component('g-cluster', VueGoogleMaps.Cluster)
+	Vue.component('g-marker', VueGoogleMaps.Marker)
+	Vue.component('g-info-window', VueGoogleMaps.InfoWindow)
+	Vue.component('g-autocomplete', VueGoogleMaps.Autocomplete)
+	var App = new Vue({
+		el: '#app',
+		data: {
+			coverage: 0,
+			productsCount: 0,
+			products: [],
+			locations: [],
+			hits: 20,
+			page: 1,
+			query: '',
+			where: '',
+			sorts: [
+				'Price(Low)',
+				'Price(High)',
+				'New',
+				'A-Z',
+				'Z-A'
+			],
+			sortBy: 'New',
+			sort: 'created_at desc',
+			filter: {
+				price: {
+					min: 0,
+					max: 0
+				}
+			},
+			options: {
+				mapTypeControl: false,
+				streetViewControl: false
+			},
+			zoom: 3,
+			center: {
+				lat: 39.804172,
+				lng: 116.511881
+			},
+			markers: [],
+			place: null,
+			infoWin: {
+				idx: null,
+				open: false,
+				content: '',
+				pos: {
+					lat: 0,
+					lng: 0
+				},
+				opts: {
+					pixelOffset: {
+						width: 0,
+						height: 0
+					}
+				}
+			}
+		},
+		computed: {
+			pageCount: function () {
+				var self = this;
+				return Math.ceil(self.productsCount / self.hits)
+			},
+			offset: function () {
+				var self = this
+				return self.hits * (self.page - 1)
+			},
+			pos: function () {
+				var self = this
+				var pos = {
+					ll: 'N39.804172;E116.511881',
+					radius: '19000km'
+				}
+				var lat =  self.center.lat.toFixed(6)
+				lat = lat < 0 ? 'S' + Math.abs(lat) : 'N' + lat
+				var lng = self.center.lng.toFixed(6)
+				lng = lng < 0 ? 'W' + Math.abs(lng) : 'E' + lng
+				pos.ll = lat + ';' + lng
+				// Meters per pixel = 156543.03392 * Math.cos(lat * Math.PI / 180) / Math.pow(2, zoom)
+				// This is based on the assumption that the earth's radius is 6378137m
+				var p = 156543.03392 * Math.cos(self.center.lat * Math.PI / 180) / Math.pow(2, self.zoom)
+				var w = document.getElementById('map').clientWidth
+				pos.radius = Math.ceil(w * p / 2) + 'm'
+				return pos
+			}
+		},
+		created: function () {
+			var self = this
+			self.reMarkers()
+		},
+		methods: {
+			outMarker: function (id) {
+				$('#' + id).css('background', 'transparent')
+			},
+			overMarker: function (id) {
+				$('#' + id).css('background', '#eee')
+			},
+			searchQuery: function () {
+				var self = this
+				self.reMarkers()
+			},
+			sortProducts: function () {
+				var self = this
+				switch (self.sortBy) {
+					case 'Price(Low)':
+						self.sort = 'price_min asc'
+						break;
+					case 'Price(High)':
+						self.sort = 'price_min desc'
+						break;
+					case 'A-Z':
+						self.sort = 'title asc'
+						break;
+					case 'Z-A':
+						self.sort = 'title desc'
+						break;
+					case 'New':
+						self.sort = 'created_at asc'
+						break;
+					default:
+						self.sort = 'created_at asc'
+						break;
+				}
+				self.reMarkers()
+			},
+			loadMore: function () {
+				var self = this
+				if (self.products.length < self.productsCount) {
+					self.reMarkers(false)
+				}
+			},
+			setPlace: function (place) {
+				var self = this
+				self.center = {
+					lat: place.geometry.location.lat(),
+					lng: place.geometry.location.lng()
+				}
+				self.place = null
+				self.reMarkers()
+			},
+			atDragend: function () {
+				var self = this
+				self.reMarkers()
+			},
+			updateCenter: function (center) {
+				var self = this
+				self.center = {
+					lat: center.lat(),
+					lng: center.lng()
+				}
+			},
+			updateZoom: function (zoom) {
+				var self = this
+				self.zoom = zoom
+				self.reMarkers()
+			},
+			toggleInfoWindow: function (marker, idx) {
+				var self = this
+				self.infoWin.pos = marker.position
+				self.infoWin.content = marker.info
+				if (self.infoWin.idx == idx) {
+					self.infoWin.open = !self.infoWin.open
+				} else {
+					self.infoWin.open = true
+					self.infoWin.idx = idx
+				}
+			},
+			reMarkers: function (repage = true) {
+				var self = this
+				self.page = repage ? 1 : (self.page + 1)
+				console.log(self.page)
+				var fetches = self.fetchQuery()
+				fetches.then(function (response) {
+					console.log(response)
+					self.setMarkers()
+				}).catch(function (error) {
+					console.log(error)
+				})
+			},
+			setMarkers: function () {
+				var self = this
+				self.markers = []
+				self.locations.map(function (value, key) {
+					var img = self.toFixImg(value.image, 350)
+					var price = self.toMoney(value.price_min)
+					var rent = self.toRentPrice(value.price_min)
+					var info = '<div class="center p1"><img src="'+img+'" style="width:200px" /><p class="m0 pt1"><big>'+value.label+'</big></p><p class="m0 pt1">'+price+' (Rent from '+rent+' / month)</p></div>'
+					self.markers.push({
+						id: value.id,
+						position: value.position,
+						label: { text: value.label, color: 'black' },
+						info: info
+					})
+				})
+			},
+			fetchQuery: function () {
+				var self = this
+				var yql = 'select * from sources product where price_min>=' + self.filter.price.min * 100
+				if (self.filter.price.max > 0 && self.filter.price.min < self.filter.price.max)
+					yql += ' and price_max<=' + self.filter.price.max * 100
+				if (self.query != '')
+					yql += ' and default contains "' + self.query + '"'
+				yql += ' order by ' + self.sort + ';'
+				var encodeYql = encodeURIComponent(yql)
+				var uri = 'http://11.11.11.11:9000/search/?yql=' + encodeYql + 
+					'&pos.ll=' + self.pos.ll + '&pos.radius=' + self.pos.radius + 
+					'&hits=' + self.hits + '&offset=' + self.offset
+				var fetches = fetch(uri).then(self.checkStatus).then(self.parseResponse)
+				return fetches
+			},
+			checkStatus: function (response) {
+				if (response.ok && response.status >= 200 && response.status < 300) {
+					var contentType = response.headers.get("content-type")
+					if (contentType && contentType.includes("application/json")) 
+						return response.json()
+					throw new TypeError("Oops, we haven't got JSON!")
+				} else {
+					var error = new Error(response.statusText)
+					error.response = response
+					throw error
+				}
+			},
+			parseResponse: function (response) {
+				var self = this
+				var data = response.root
+				self.coverage = data.coverage
+				self.productsCount = data.fields.totalCount
+				if (self.page > 1) {
+					data.children.map(function (value, key) {
+						self.products.push(value)
+					})
+				} else {
+					self.products = data.children || []
+				}
+				self.transLocations()
+				return response
+			},
+			transLocations: function () {
+				var self = this
+				self.locations = []
+				self.products.map(function (value, key) {
+					var origin = value.fields.origin
+					var produce = value.fields.produce
+					var pos_origin = { 
+						lat: origin.y / 1000000, 
+						lng: origin.x / 1000000 
+					}
+					var pos_produce = { 
+						lat: produce.y / 1000000, 
+						lng: produce.x / 1000000 
+					}
+					var location_origin = {
+						id: value.fields.id,
+						label: value.fields.title,
+						info: value.fields.handle,
+						position: pos_origin,
+						type: 'origin',
+						image: value.fields.image,
+						price_min: value.fields.price_min
+					}
+					var location_produce = {
+						id: value.fields.id,
+						label: value.fields.title,
+						info: value.fields.handle,
+						position: pos_produce,
+						type: 'produce',
+						image: value.fields.image,
+						price_min: value.fields.price_min
+					}
+					self.locations.push(location_origin)
+					self.locations.push(location_produce)
+				})
+			},
+			toFixImg: function (value, x) {
+				return parseToFixImg(value, x)
+			},
+			toMoney: function (value) {
+				return parseToMoney(value)
+			},
+			toRentPrice: function (value) {
+				return parseToRentPrice(value)
+			}
+		},
+		filters: {
+			fixImg: function (value) {
+				return parseToFixImg(value, 350)
+			},
+			money: function (value) {
+				return parseToMoney(value)
+			},
+			rentPrice: function (value) {
+				return parseToRentPrice(value)
+			}
+		}
+	})
+})
+function parseToFixImg (value, x) {
+	if (!value) return ''
+	var pos = value.toString().lastIndexOf('.')
+	var prev = value.slice(0, pos)
+	var last = value.slice(pos)
+	var time = Math.ceil((new Date()).valueOf() / 100000000)
+	value = prev + '_' + x + 'x' + last + '?v=' + time
+	return value
+}
+function parseToMoney (value) {
+	return '$' + (value / 100).toFixed(2)
+}
+function parseToRentPrice (value) {
+	value = Math.ceil(value * 0.96 / 29)
+	return parseToMoney(value)
+}
+</script>
+</body>
+</html>

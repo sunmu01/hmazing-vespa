@@ -1,0 +1,137 @@
+search product {
+
+	document product {
+
+		field id type string {
+			indexing: attribute | index | summary
+		}
+
+		field handle type string {
+			indexing: attribute | index | summary
+		}
+
+		field title type string {
+			indexing: attribute | index | summary
+		}
+
+		field vendor type string {
+			indexing: attribute | index | summary
+		}
+
+		field product_type type string {
+			indexing: attribute | index | summary
+		}
+
+		field collections_id type array<int> {
+			indexing: attribute
+		}
+
+		field tags type array<string> {
+			indexing: attribute | index | summary
+		}
+
+		field origin type position {
+			indexing: attribute | summary
+		}
+
+		field produce type position {
+			indexing: attribute | summary
+		}
+
+		field inventory type int {
+			indexing: attribute | summary
+		}
+
+		field specification type array<string> {
+			indexing: attribute | summary
+		}
+
+		field price type array<int> {
+			indexing: attribute | summary
+		}
+
+		field price_min type int {
+			indexing: attribute | summary
+		}
+
+		field price_max type int {
+			indexing: attribute | summary
+		}
+
+		field updated_at type string {
+			indexing: attribute | summary
+		}
+
+		field created_at type string {
+			indexing: attribute | summary
+		}
+
+		field published_at type string {
+			indexing: attribute | summary
+		}
+
+		field image type uri {
+			indexing: index | summary
+		}
+
+		field images type array<uri> {
+			indexing: index | summary
+		}
+
+	}
+
+
+	fieldset default {
+		fields: id, handle, title, vendor, product_type, tags
+	}
+
+
+	rank-profile goods inherits default {
+
+		first-phase {
+			expression:nativeRank(price,title)
+		}
+
+	}
+
+	document-summary brief {
+
+		summary id type string {
+			source: id
+		}
+
+		summary handle type string {
+			source: handle
+		}
+
+		summary title type string {
+			source: title
+		}
+
+		summary specification type array<string> {
+			source: specification
+		}
+
+		summary price type array<int> {
+			source: price
+		}
+
+		summary price_min type int {
+			source: price_min
+		}
+
+		summary price_max type int {
+			source: price_max
+		}
+
+		summary image type uri {
+			source: image
+		}
+
+		summary images type array<uri> {
+			source: images
+		}
+
+	}
+
+}

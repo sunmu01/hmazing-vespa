@@ -1,0 +1,85 @@
+search collection {
+
+	document collection {
+
+		field id type string {
+			indexing: attribute | index | summary
+		}
+
+		field handle type string {
+			indexing: attribute | index | summary
+		}
+
+		field title type string {
+			indexing: attribute | index | summary
+		}
+
+		field body_html type string {
+			indexing: attribute | index | summary
+		}
+
+		field tags type array<string> {
+			indexing: attribute | index | summary
+		}
+
+		field sort_order type string {
+			indexing: attribute | index | summary
+		}
+
+		field updated_at type string {
+			indexing: attribute | summary
+		}
+
+		field published_at type string {
+			indexing: attribute | summary
+		}
+
+		field image type uri {
+			indexing: index | summary
+		}
+
+		field default_product_image type uri {
+			indexing: index | summary
+		}
+
+		field memo type int {
+			indexing: attribute
+		}
+
+	}
+
+
+	fieldset default {
+		fields: id, handle, title, body_html, tags
+	}
+	
+
+	document-summary brief {
+
+		summary id type string {
+			source: id
+		}
+
+		summary handle type string {
+			source: handle
+		}
+
+		summary title type string {
+			source: title
+		}
+
+		summary tags type array<string> {
+			source: tags
+		}
+
+		summary image type uri {
+			source: image
+		}
+
+		summary default_product_image type uri {
+			source: default_product_image
+		}
+
+	}
+
+}

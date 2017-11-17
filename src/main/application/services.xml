@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<services version="1.0">
+
+  <container id="container" version="1.0">
+    <document-api />
+    <search />
+    <nodes jvmargs="-Xms8m -Xmx8m" allocated-memory="10%">
+      <node hostalias="node1" />
+    </nodes>
+    <config name="search.config.qr-start">
+      <jvm>
+        <heapsize>256</heapsize>
+      </jvm>
+    </config>
+  </container>
+
+  <content id="product" version="1.0">
+    <redundancy>1</redundancy>
+    <search>
+      <visibility-delay>1.0</visibility-delay>
+    </search>
+    <documents>
+      <document mode="index" type="product" />
+    </documents>
+    <nodes>
+      <node hostalias="node1" distribution-key="0" jvmargs="-Xms8m -Xmx8m" />
+    </nodes>
+    <engine>
+      <proton>
+        <searchable-copies>1</searchable-copies>
+      </proton>
+    </engine>
+  </content>
+
+  <content id="collection" version="1.0">
+    <redundancy>1</redundancy>
+    <search>
+      <visibility-delay>1.0</visibility-delay>
+    </search>
+    <documents>
+      <document mode="index" type="collection" />
+    </documents>
+    <nodes>
+      <node hostalias="node1" distribution-key="0" jvmargs="-Xms8m -Xmx8m" />
+    </nodes>
+    <engine>
+      <proton>
+        <searchable-copies>1</searchable-copies>
+      </proton>
+    </engine>
+  </content>
+
+</services>
+

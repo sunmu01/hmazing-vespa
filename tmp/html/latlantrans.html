@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta name="viewport" content="initial-scale=1.0, user-scalable=no">
+		<meta charset="utf-8"><title>Position Transformer</title>
+		<style type="text/css">
+			html, body {margin: 0;padding: 0;background-color: #eee;font-family: Helvetica, Arial, sans-serif;}
+			.app {text-align: center;padding: 5rem 0;}.title {font-size: 1.5rem;font-weight: bold;}.hint {font-weight: bold;}
+			.input, .btn {padding: 1rem;font-size: 1rem;}.input {width: 250px;border: 3px solid lightgray;}
+			.btn {border: 2px solid black;width: 150px;background-color: black;color: white;cursor: pointer;}
+			.btn:hover {color: black;background-color: white;}.w300px {width: 300px!important;}
+			hr {max-width: 1000px;margin: 3rem auto;border: 3px solid #ddd;}.hint2 {font-size: 1.5rem;font-weight: bold;}
+		</style>
+		<script src="https://unpkg.com/vue@2.5.2/dist/vue.min.js"></script>
+		<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+	</head>
+	<body>
+		<div id="app" class="app">
+			<p class="title">Google Map Position Transformer</p>
+			<input type="text" class="input" v-model="position" placeholder="把Google Map复制的结果粘贴在这里">
+			<a id="transferBtn" class="btn" @click="transforit"><< 转换 >></a>
+			<input type="text" class="input" v-model="latlng" placeholder="转换的结果" id="latlngInput" readonly>
+			<p class="hint" v-if="transed">在前加上 origin@ 或 produce@ 然后才是 原产地 或 生产地 坐标</p>
+			<p class="hint" v-if="transed">选择下面其中的一个复制，到 Shopify 去粘贴使用</p>
+			<div v-if="originTransed">
+				<hr>
+				<p class="hint2" style="color: red">原产地 坐标，请复制这个</p>
+				<b>原产地坐标：</b>
+				<input type="text" class="input w300px" v-model="origin" placeholder="原产地坐标结果在这里" id="originInput" readonly>
+				<a id="transferBtn" class="btn" @click="copyOrigin">复制 原产地 坐标</a>
+				<p class="hint" style="color: green" v-if="originCopied">原产地 坐标 已复制成功，可以到 Shopify 粘贴使用了</p>
+			</div>
+			<div v-if="produceTransed">
+				<hr>
+				<p class="hint2" style="color: blue">生产地 坐标，请复制这个</p>
+				<b>生产地坐标：</b>
+				<input type="text" class="input w300px" v-model="produce" placeholder="生产地坐标结果在这里" id="produceInput" readonly>
+				<a id="transferBtn" class="btn" @click="copyProduce">复制 生产地 坐标</a>
+				<p class="hint" style="color: green" v-if="produceCopied">生产地 坐标 已复制成功，可以到 Shopify 粘贴使用了</p>
+			</div>
+		</div>
+		<script>
+			document.addEventListener('copy', function (e) {
+				e.clipboardData.setData('text/plain', app.latlng)
+				e.preventDefault()
+			})
+			var app = new Vue({
+				el: '#app',
+				data: {
+					position: '',
+					latlng: '',
+					origin: '',
+					produce: '',
+					transed: false,
+					originTransed: false,
+					produceTransed: false,
+					copied: false,
+					originCopied: false,
+					produceCopied: false
+				},
+				methods: {
+					transforit: function () {
+						var self = this
+						var locations = self.position.split(', ')
+						if (typeof locations[0] !== 'boolean' && !isNaN(locations[0]) && locations[0] !== ''
+							&& typeof locations[1] !== 'boolean' && !isNaN(locations[1]) && locations[1] !== '') {
+							var lat = locations[0] < 0 ? 'S' + Math.abs(locations[0]) : 'N' + locations[0]
+							var lng = locations[1] < 0 ? 'W' + Math.abs(locations[1]) : 'E' + locations[1]
+							self.latlng = lat + ';' + lng
+							self.origin = 'origin@' + self.latlng
+							self.produce = 'produce@' + self.latlng
+							// document.getElementById("latlngInput").focus()
+							// document.getElementById("latlngInput").select()
+							// document.execCommand("copy")
+							self.transed = true
+							self.originTransed = true
+							self.produceTransed = true
+							self.originCopied = false
+							self.originCopied = false
+						} else {
+							swal('您输入的坐标信息有错，请检查', '', 'error')
+						}
+					},
+					copyOrigin: function () {
+						document.getElementById("originInput").select()
+						document.execCommand("copy")
+						this.originCopied = true
+					},
+					copyProduce: function () {
+						document.getElementById("produceInput").select()
+						document.execCommand("copy")
+						this.produceCopied = true
+					}
+				}
+			})
+		</script>
+	</body>
+</html>
