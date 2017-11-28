@@ -4,12 +4,12 @@
   <container id="container" version="1.0">
     <document-api />
     <search />
-    <nodes jvmargs="-Xms8m -Xmx8m" allocated-memory="10%">
+    <nodes jvmargs="-Xms64m -Xmx64m" allocated-memory="10%">
       <node hostalias="node1" />
     </nodes>
     <config name="search.config.qr-start">
       <jvm>
-        <heapsize>256</heapsize>
+        <heapsize>512</heapsize>
       </jvm>
     </config>
   </container>
@@ -23,7 +23,7 @@
       <document mode="index" type="product" />
     </documents>
     <nodes>
-      <node hostalias="node1" distribution-key="0" jvmargs="-Xms8m -Xmx8m" />
+      <node hostalias="node1" distribution-key="0" jvmargs="-Xms64m -Xmx64m" />
     </nodes>
     <engine>
       <proton>
@@ -41,7 +41,7 @@
       <document mode="index" type="collection" />
     </documents>
     <nodes>
-      <node hostalias="node1" distribution-key="0" jvmargs="-Xms8m -Xmx8m" />
+      <node hostalias="node1" distribution-key="0" jvmargs="-Xms64m -Xmx64m" />
     </nodes>
     <engine>
       <proton>

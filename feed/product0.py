@@ -33,75 +33,75 @@ class DataParser:
 
 			for data in unparsed_json:
 
-				inventory = 0
-				specification = []
-				price = []
-				price_min = 0
-				price_max = 0
+				if data["published_at"] is not None:
 
-				for item in data["variants"]:
-					inventory += int(item["inventory_quantity"])
-					specification.append(item["title"])
-					price.append(int(float(item["price"]) * 100))
+					inventory = 0
+					specification = []
+					price = []
+					price_min = 0
+					price_max = 0
 
-				price_min = min(price)
-				price_max = max(price)
+					for item in data["variants"]:
+						inventory += int(item["inventory_quantity"])
+						specification.append(item["title"])
+						price.append(int(float(item["price"]) * 100))
 
-				origin = ''
-				produce = ''
-				tags = data["tags"].split(', ')
+					price_min = min(price)
+					price_max = max(price)
 
-				for tag in tags:
-					if (tag.find('origin@') == 0):
-						origin = tag
-					if (tag.find('produce@') == 0):
-						produce = tag
+					origin = ''
+					produce = ''
+					tags = data["tags"].split(', ')
+					for tag in tags:
+						if (tag.find('origin@') == 0):
+							origin = tag[7:]
+						if (tag.find('produce@') == 0):
+							produce = tag[8:]
+					if origin == '':
+						origin = 'N39.804172;E116.511881'
+					if produce == '':
+						produce = 'N39.804172;E116.511881'
+					origin = self.genRandomLL()
+					produce = self.genRandomLL()
 
-				image = self.fixImg(data["image"])
-				images = []
-				for img in data["images"]:
-					img = self.fixImg(img)
-					images.append(img)
+					image = self.fixImg(data["image"])
+					images = []
+					for img in data["images"]:
+						img = self.fixImg(img)
+						images.append(img)
 
-				collections_id = []
-				if data["id"] in collects:
-					collections_id = collects[data["id"]]
+					collections_id = []
+					if data["id"] in collects:
+						collections_id = collects[data["id"]]
 
-				pid = str(data["id"])
+					pid = str(data["id"])
 
-				lls = ['N31.563910;E147.154312','N33.718234;E150.363181','N33.727111;E150.371124','N33.848588;W151.209834','N33.851702;W151.216968','N34.671264;E150.863657','N35.304724;E148.662905','N36.817685;E175.699196','N36.828611;W175.790222','N37.750000;W145.116667',
-				'N37.759859;E145.128708','N37.765015;E145.133858','N37.770104;E145.143299','N37.773700;W145.145187','N37.774785;W145.137978','N37.819616;E144.968119','N38.330766;E144.695692','N39.927193;E175.053218','N41.330162;W174.865694','N42.734358;W147.439506',
-				'N42.734358;E147.501315','N42.735258;E147.438000','N43.999792;E170.463352','N33.999000;W172.463000','N37.401000;W121.996000','N32.734328;E117.501315','N40.735258;E104.438000','N37.999792;E109.463352','N39.999000;W112.463000','N41.401000;W121.006000']
-				latlng = random.sample(lls, 2)
-				origin = latlng[0]
-				produce = latlng[1]
-
-				parsed_data = {
-					"put": "id:hmazing:product::" + pid,
-					"fields": {
-						"id": pid,
-						"title": data["title"],
-						"vendor": data["vendor"],
-						"product_type": data["product_type"],
-						"handle": data["handle"],
-						"collections_id": collections_id,
-						"tags": tags,
-						"origin": origin,
-						"produce": produce,
-						"inventory": inventory,
-						"specification": specification,
-						"price": price,
-						"price_min": price_min,
-						"price_max": price_max,
-						"updated_at": data["updated_at"],
-						"created_at": data["created_at"],
-						"published_at": data["published_at"],
-						"image": image,
-						"images": images
+					parsed_data = {
+						"put": "id:hmazing:product::" + pid,
+						"fields": {
+							"id": pid,
+							"title": data["title"],
+							"vendor": data["vendor"],
+							"product_type": data["product_type"],
+							"handle": data["handle"],
+							"collections_id": collections_id,
+							"tags": tags,
+							"origin": origin,
+							"produce": produce,
+							"inventory": inventory,
+							"specification": specification,
+							"price": price,
+							"price_min": price_min,
+							"price_max": price_max,
+							"updated_at": data["updated_at"],
+							"created_at": data["created_at"],
+							"published_at": data["published_at"],
+							"image": image,
+							"images": images
+						}
 					}
-				}
 
-				print(json.dumps(parsed_data))
+					print(json.dumps(parsed_data))
 
 
 	def getCollects(self):
@@ -145,6 +145,15 @@ class DataParser:
 				if (pos > 0):
 					image = image[0:pos]
 		return image
+
+
+	def genRandomLL(self):
+		ns = random.choice(['N','S'])
+		ew = random.choice(['E','W'])
+		lng = Decimal(random.uniform(0,80)).quantize(Decimal('0.000000'))
+		lat = Decimal(random.uniform(0,180)).quantize(Decimal('0.000000'))
+		ll = str(ns) + str(lng) + ';' + str(ew) + str(lat)
+		return ll
 
 
 if __name__ == '__main__':

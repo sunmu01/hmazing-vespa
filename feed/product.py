@@ -1,3 +1,5 @@
+from decimal import Decimal
+import random
 import json
 import requests
 from requests.auth import HTTPBasicAuth
@@ -23,6 +25,8 @@ class DataParser:
 		l = str(limit)
 		pages = count / limit + 1
 
+		arr = []
+
 		for page in range(pages):
 
 			p = str(page + 1)
@@ -38,10 +42,10 @@ class DataParser:
 				price_min = 0
 				price_max = 0
 
-				for variant in data["variants"]:
-					inventory += int(variant["inventory_quantity"])
-					specification.append(variant["title"])
-					price.append(int(float(variant["price"]) * 100))
+				for item in data["variants"]:
+					inventory += int(item["inventory_quantity"])
+					specification.append(item["title"])
+					price.append(int(float(item["price"]) * 100))
 
 				price_min = min(price)
 				price_max = max(price)
@@ -49,12 +53,15 @@ class DataParser:
 				origin = ''
 				produce = ''
 				tags = data["tags"].split(', ')
-
 				for tag in tags:
 					if (tag.find('origin@') == 0):
-						origin = tag
+						origin = tag[7:]
 					if (tag.find('produce@') == 0):
-						produce = tag
+						produce = tag[8:]
+				if origin == '':
+					origin = 'N39.804172;E116.511881'
+				if produce == '':
+					produce = 'N39.804172;E116.511881'
 
 				image = self.fixImg(data["image"])
 				images = []
@@ -68,8 +75,12 @@ class DataParser:
 
 				pid = str(data["id"])
 
+				method = "put"
+				if data["published_at"] is None:
+					method = "remove"
+
 				parsed_data = {
-					"put": "id:hmazing:product::" + pid,
+					method: "id:hmazing:product::" + pid,
 					"fields": {
 						"id": pid,
 						"title": data["title"],
@@ -88,13 +99,14 @@ class DataParser:
 						"updated_at": data["updated_at"],
 						"created_at": data["created_at"],
 						"published_at": data["published_at"],
-						"image": data["image"]["src"],
 						"image": image,
 						"images": images
 					}
 				}
 
-				print(json.dumps(parsed_data))
+				arr.append(parsed_data)
+
+		print(json.dumps(arr))
 
 
 	def getCollects(self):
