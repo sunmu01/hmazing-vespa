@@ -20,6 +20,8 @@ class DataParser:
 		limit = 250
 		count = limit
 
+		arr = []
+
 		while limit <= count:
 
 			p = str(page)
@@ -59,10 +61,12 @@ class DataParser:
 					}
 				}
 
-				print(json.dumps(parsed_data))
+				arr.append(parsed_data)
 
 			count = len(unparsed_json)
 			page += 1
+
+		print(json.dumps(arr))
 
 
 	def fixImg(self, image):
