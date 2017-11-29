@@ -7,11 +7,6 @@
     <nodes jvmargs="-Xms64m -Xmx64m" allocated-memory="10%">
       <node hostalias="node1" />
     </nodes>
-    <config name="search.config.qr-start">
-      <jvm>
-        <heapsize>512</heapsize>
-      </jvm>
-    </config>
   </container>
 
   <content id="product" version="1.0">
