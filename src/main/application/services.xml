@@ -4,7 +4,7 @@
   <container id="container" version="1.0">
     <document-api />
     <search />
-    <nodes jvmargs="-Xms64m -Xmx64m" allocated-memory="10%">
+    <nodes jvmargs="-Xms32m -Xmx32m" allocated-memory="10%">
       <node hostalias="node1" />
     </nodes>
     <config name="search.config.qr-start">
@@ -23,7 +23,7 @@
       <document mode="index" type="product" />
     </documents>
     <nodes>
-      <node hostalias="node1" distribution-key="0" jvmargs="-Xms64m -Xmx64m" />
+      <node hostalias="node1" distribution-key="0" jvmargs="-Xms32m -Xmx32m" />
     </nodes>
     <engine>
       <proton>
@@ -41,7 +41,25 @@
       <document mode="index" type="collection" />
     </documents>
     <nodes>
-      <node hostalias="node1" distribution-key="0" jvmargs="-Xms64m -Xmx64m" />
+      <node hostalias="node1" distribution-key="0" jvmargs="-Xms32m -Xmx32m" />
+    </nodes>
+    <engine>
+      <proton>
+        <searchable-copies>1</searchable-copies>
+      </proton>
+    </engine>
+  </content>
+
+  <content id="vendor" version="1.0">
+    <redundancy>1</redundancy>
+    <search>
+      <visibility-delay>1.0</visibility-delay>
+    </search>
+    <documents>
+      <document mode="index" type="vendor" />
+    </documents>
+    <nodes>
+      <node hostalias="node1" distribution-key="0" jvmargs="-Xms32m -Xmx32m" />
     </nodes>
     <engine>
       <proton>

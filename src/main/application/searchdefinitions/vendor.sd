@@ -1,0 +1,32 @@
+search vendor {
+
+	document vendor {
+
+		field id type string {
+			indexing: attribute | index | summary
+		}
+
+		field title type string {
+			indexing: attribute | index | summary
+		}
+
+		field description type string {
+			indexing: attribute | index | summary
+		}
+
+		field image type uri {
+			indexing: index | summary
+		}
+
+		field products_count type int {
+			indexing: attribute | summary
+		}
+
+	}
+
+
+	fieldset default {
+		fields: id, title, description
+	}
+
+}

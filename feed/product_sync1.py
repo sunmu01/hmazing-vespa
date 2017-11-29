@@ -50,17 +50,17 @@ class DataParser:
 				price_min = min(price)
 				price_max = max(price)
 
-				origin = ''
-				produce = ''
+				origin = None
+				produce = None
 				tags = data["tags"].split(', ')
 				for tag in tags:
 					if (tag.find('origin@') == 0):
 						origin = tag[7:]
 					if (tag.find('produce@') == 0):
 						produce = tag[8:]
-				if origin == '':
+				if origin is None:
 					origin = 'N39.804172;E116.511881'
-				if produce == '':
+				if produce is None:
 					produce = 'N39.804172;E116.511881'
 				origin = self.genRandomLL()
 				produce = self.genRandomLL()
