@@ -44,24 +44,26 @@ class DataParser:
 
 				for item in data["variants"]:
 					inventory += int(item["inventory_quantity"])
-					specification.append(item["title"])
+					spec = str(item["title"])
+					if spec != "Default Title":
+						specification.append(spec)
 					price.append(int(float(item["price"]) * 100))
 
 				price_min = min(price)
 				price_max = max(price)
 
-				origin = ''
-				produce = ''
+				origin = None
+				produce = None
 				tags = data["tags"].split(', ')
 				for tag in tags:
 					if (tag.find('origin@') == 0):
 						origin = tag[7:]
 					if (tag.find('produce@') == 0):
 						produce = tag[8:]
-				if origin == '':
-					origin = 'N39.804172;E116.511881'
-				if produce == '':
-					produce = 'N39.804172;E116.511881'
+				if origin is None:
+					origin = 'N34.090777;W117.940213'
+				if produce is None:
+					produce = 'N34.090777;W117.940213'
 
 				image = self.fixImg(data["image"])
 				images = []

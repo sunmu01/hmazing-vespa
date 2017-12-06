@@ -43,7 +43,9 @@ class DataParser:
 
 					for item in data["variants"]:
 						inventory += int(item["inventory_quantity"])
-						specification.append(item["title"])
+						spec = str(item["title"])
+						if spec != "Default Title":
+							specification.append(spec)
 						price.append(int(float(item["price"]) * 100))
 
 					price_min = min(price)
