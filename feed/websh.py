@@ -37,10 +37,10 @@ class GetLocMap:
 
 class UpLocMap:
 	def POST(self):
-		web.header('Content-Type', 'application/json')
 		# web.header('Access-Control-Allow-Origin', '*')
 		# web.header('Access-Control-Allow-Methods', 'POST')
 		# web.header('Access-Control-Allow-Credentials', 'true')
+		web.header('Content-Type', 'application/json')
 		arr = json.loads(web.data())
 		with open('/www/html/trees/locmap.json', "w") as f:
 			json.dump(arr, f)

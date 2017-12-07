@@ -30,6 +30,14 @@ search product {
 			indexing: attribute | index | summary
 		}
 
+		field origin_place type string {
+			indexing: attribute | index | summary
+		}
+
+		field produce_place type string {
+			indexing: attribute | index | summary
+		}
+
 		field origin type position {
 			indexing: attribute | summary
 		}
@@ -82,7 +90,7 @@ search product {
 
 
 	fieldset default {
-		fields: id, handle, title, vendor, product_type, tags
+		fields: id, handle, title, vendor, product_type, tags, origin_place, produce_place
 	}
 
 

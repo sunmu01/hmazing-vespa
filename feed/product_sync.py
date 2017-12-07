@@ -73,6 +73,12 @@ class DataParser:
 					produce_res = find(locmaps, { "name": str(produce_place) })
 					if produce_res is not None:
 						produce = produce_res.ll
+				if origin is None:
+					origin_place = 'Hmazing'
+					origin = 'N34.090364;W117.940314'
+				if produce is None:
+					produce_place = 'Hmazing'
+					produce = 'N34.090364;W117.940314'
 
 				image = self.fixImg(data["image"])
 				images = []
@@ -100,6 +106,8 @@ class DataParser:
 						"handle": data["handle"],
 						"collections_id": collections_id,
 						"tags": tags,
+						"origin_place": origin_place,
+						"produce_place": produce_place,
 						"origin": origin,
 						"produce": produce,
 						"inventory": inventory,
