@@ -15,3 +15,6 @@ yarn-error.log*
 
 # Python builded file
 *.pyc
+
+# Feed json file
+feed/*.json
