@@ -1,2 +1,2 @@
 #!/bin/bash
-python ./vendor_sync.py > ./vendor.json
+python vendor_sync.py > vendor.json

@@ -1,2 +1,2 @@
 #!/bin/bash
-python ./collection_sync.py > ./collection.json
+python collection_sync.py > collection.json

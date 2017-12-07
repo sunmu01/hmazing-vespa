@@ -1,2 +1,2 @@
 #!/bin/bash
-vespa-feeder ./collection.json -v
+vespa-feeder collection.json -v

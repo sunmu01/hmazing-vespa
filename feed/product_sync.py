@@ -3,6 +3,7 @@ import random
 import json
 import requests
 from requests.auth import HTTPBasicAuth
+from pydash import find
 
 class DataParser:
 
@@ -16,6 +17,8 @@ class DataParser:
 	def parseData(self):
 
 		collects = self.getCollects()
+
+		locmaps = self.getLocMaps()
 
 		res = self.fetchData('products/count.json')
 		json_count = json.loads(res.text)
@@ -52,18 +55,24 @@ class DataParser:
 				price_min = min(price)
 				price_max = max(price)
 
+				origin_place = None
+				produce_place = None
 				origin = None
 				produce = None
 				tags = data["tags"].split(', ')
 				for tag in tags:
 					if (tag.find('origin@') == 0):
-						origin = tag[7:]
+						origin_place = tag[7:]
 					if (tag.find('produce@') == 0):
-						produce = tag[8:]
-				if origin is None:
-					origin = 'N34.090777;W117.940213'
-				if produce is None:
-					produce = 'N34.090777;W117.940213'
+						produce_place = tag[8:]
+				if origin_place is not None:
+					origin_res = find(locmaps, { "name": str(origin_place) })
+					if origin_res is not None:
+						origin = origin_res.ll
+				if produce_place is not None:
+					produce_res = find(locmaps, { "name": str(produce_place) })
+					if produce_res is not None:
+						produce = produce_res.ll
 
 				image = self.fixImg(data["image"])
 				images = []
@@ -141,6 +150,12 @@ class DataParser:
 
 	def fetchData(self, uri):
 		res = requests.get(self.basic_url + str(uri), auth=self.basic_auth)
+		return res
+
+
+	def getLocMaps(self):
+		json_data = requests.get('http://localhost:9000/trees/locmap.json')
+		res = json_data.json()
 		return res
 
 

@@ -1,2 +1,2 @@
 #!/bin/bash
-python ./product_sync.py > ./product.json
+python product_sync.py > product.json
