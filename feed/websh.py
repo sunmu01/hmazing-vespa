@@ -36,7 +36,7 @@ class Refeed:
 		t = query.t
 		if t is None:
 			return None
-		shCmd = './' + str(query.t) + '_sync_feed.sh'
+		shCmd = './' + str(query.t) + '_refeed.sh'
 		output = subprocess.call(shCmd, shell=True)
 		return output
 
