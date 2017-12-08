@@ -33,6 +33,7 @@ class Login:
 class Refeed:
 	def GET(self):
 		query = web.input(t=None)
+		t = query.t
 		if t is None:
 			return None
 		shCmd = './' + str(query.t) + '_sync_feed.sh'
