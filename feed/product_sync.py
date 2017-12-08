@@ -162,7 +162,7 @@ class DataParser:
 
 
 	def getLocMaps(self):
-		json_data = requests.get('http://localhost:9000/trees/locmap.json')
+		json_data = requests.get('https://sea.hmazing.com/trees/locmap.json')
 		res = json_data.json()
 		return res
 
