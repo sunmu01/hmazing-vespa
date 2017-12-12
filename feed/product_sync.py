@@ -69,14 +69,14 @@ class DataParser:
 						produce_place = tag[8:]
 
 				if origin_place is not None:
-					origin_res = find(locmaps, { "name": str(origin_place) })
+					origin_res = self.findInArr(origin_place, locmaps)
 					if origin_res is not None:
-						origin = origin_res.ll
+						origin = origin_res["ll"]
 
 				if produce_place is not None:
-					produce_res = find(locmaps, { "name": str(produce_place) })
+					produce_res = self.findInArr(produce_place, locmaps)
 					if produce_res is not None:
-						produce = produce_res.ll
+						produce = produce_res["ll"]
 
 				if origin is None:
 					origin = 'N34.090364;W117.940314'
@@ -177,6 +177,13 @@ class DataParser:
 		json_data = requests.get('https://sea.hmazing.com/trees/locmap.json')
 		res = json_data.json()
 		return res
+
+
+	def findInArr(self, name, arr):
+		for a in arr:
+			if a["name"] == name:
+				return a
+		return None
 
 
 	def fixImg(self, image):
