@@ -16,6 +16,7 @@ wsgiapp = app.wsgifunc()
 
 class LocMap:
 	def GET(self):
+		web.header('Content-Type', 'application/json')
 		arr = None
 		with open('/www/html/trees/locmap.json', "r") as f:
 			arr = json.load(f)
@@ -31,6 +32,7 @@ class LocMap:
 
 class Vendors:
 	def GET(self):
+		web.header('Content-Type', 'application/json')
 		arr = None
 		with open('/www/html/trees/vendors.json', "r") as f:
 			arr = json.load(f)
