@@ -78,19 +78,13 @@ class DataParser:
 					if produce_res is not None:
 						produce = produce_res["ll"]
 
-				if origin is None:
+				if origin is None or origin_place is None:
 					origin = 'N34.090364;W117.940314'
-					produce_place = 'Hmazing'
+					origin_place = 'Hmazing'
 
-				# if origin_place is None:
-					# origin_place = 'Hmazing'
-
-				if produce is None:
+				if produce is None or produce_place is None:
 					produce = 'N34.090364;W117.940314'
 					produce_place = 'Hmazing'
-
-				# if produce_place is None:
-					# produce_place = 'Hmazing'
 
 				image = self.fixImg(data["image"])
 				images = []
