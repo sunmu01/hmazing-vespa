@@ -61,9 +61,11 @@ class DataParser:
 				produce = None
 				tags = data["tags"].split(', ')
 				for tag in tags:
-					if (tag.find('origin@') == 0):
+					o_flag = tag.find('origin@') == 0
+					if o_flag:
 						origin_place = tag[7:]
-					if (tag.find('produce@') == 0):
+					p_flag = tag.find('produce@') == 0
+					if p_flag:
 						produce_place = tag[8:]
 				if origin_place is not None:
 					origin_res = find(locmaps, { "name": str(origin_place) })
