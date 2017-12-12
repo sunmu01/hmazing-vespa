@@ -61,26 +61,34 @@ class DataParser:
 				produce = None
 				tags = data["tags"].split(', ')
 				for tag in tags:
-					o_flag = tag.find('origin@') == 0
-					if o_flag:
+					o_flag = tag.find('origin@')
+					if o_flag == 0:
 						origin_place = tag[7:]
-					p_flag = tag.find('produce@') == 0
-					if p_flag:
+					p_flag = tag.find('produce@')
+					if p_flag == 0:
 						produce_place = tag[8:]
+
 				if origin_place is not None:
 					origin_res = find(locmaps, { "name": str(origin_place) })
 					if origin_res is not None:
 						origin = origin_res.ll
+
 				if produce_place is not None:
 					produce_res = find(locmaps, { "name": str(produce_place) })
 					if produce_res is not None:
 						produce = produce_res.ll
+
 				if origin is None:
-					origin_place = 'Hmazing'
 					origin = 'N34.090364;W117.940314'
+
+				if origin_place is None:
+					origin_place = 'Hmazing'
+
 				if produce is None:
-					produce_place = 'Hmazing'
 					produce = 'N34.090364;W117.940314'
+
+				if produce_place is None:
+					produce_place = 'Hmazing'
 
 				image = self.fixImg(data["image"])
 				images = []
