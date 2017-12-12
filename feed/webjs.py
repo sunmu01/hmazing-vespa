@@ -26,7 +26,7 @@ class LocMap:
 		if query.name is None:
 			return json.dumps(arr)
 		res = find(arr, { "name": str(query.name) })
-		return json.dumps(res)
+		return json.dumps(res[0])
 
 
 class Vendors:
@@ -41,5 +41,5 @@ class Vendors:
 		if query.title is None:
 			return json.dumps(arr)
 		res = find(arr, { "title": str(query.title) })
-		return json.dumps(res)
+		return json.dumps(res[0])
 
