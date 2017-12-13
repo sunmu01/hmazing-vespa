@@ -23,7 +23,7 @@ search product {
 		}
 
 		field collections_id type array<int> {
-			indexing: attribute | index | summary
+			indexing: attribute | summary
 		}
 
 		field tags type array<string> {
