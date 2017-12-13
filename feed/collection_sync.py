@@ -45,12 +45,8 @@ class DataParser:
 
 				sid = str(data["collection_id"])
 
-				method = "put"
-				if sid not in collections:
-					method = "remove"
-
 				parsed_data = {
-					method: "id:hmazing:collection::" + sid,
+					"put": "id:hmazing:collection::" + sid,
 					"fields": {
 						"id": sid,
 						"handle": data["handle"],
@@ -66,10 +62,17 @@ class DataParser:
 					}
 				}
 
+				if sid in collections:
+					collections.remove(sid)
+
 				arr.append(parsed_data)
 
 			count = len(unparsed_json)
 			page += 1
+
+		for col in collections:
+			remove_data = { "remove": "id:hmazing:collection::" + col }
+			arr.append(remove_data)
 
 		print(json.dumps(arr))
 
