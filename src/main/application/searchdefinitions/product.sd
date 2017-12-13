@@ -23,7 +23,7 @@ search product {
 		}
 
 		field collections_id type array<int> {
-			indexing: attribute
+			indexing: attribute | index | summary
 		}
 
 		field tags type array<string> {
@@ -90,7 +90,7 @@ search product {
 
 
 	fieldset default {
-		fields: id, handle, title, vendor, product_type, tags, origin_place, produce_place
+		fields: id, handle, title, vendor, product_type, collections_id, tags, origin_place, produce_place
 	}
 
 

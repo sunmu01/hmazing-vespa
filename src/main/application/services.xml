@@ -45,23 +45,5 @@
     </engine>
   </content>
 
-  <content id="vendor" version="1.0">
-    <redundancy>1</redundancy>
-    <search>
-      <visibility-delay>1.0</visibility-delay>
-    </search>
-    <documents>
-      <document mode="index" type="vendor" />
-    </documents>
-    <nodes>
-      <node hostalias="node1" distribution-key="0" jvmargs="-Xms64m -Xmx64m" />
-    </nodes>
-    <engine>
-      <proton>
-        <searchable-copies>1</searchable-copies>
-      </proton>
-    </engine>
-  </content>
-
 </services>
 
