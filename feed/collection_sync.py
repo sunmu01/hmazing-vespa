@@ -13,6 +13,8 @@ class DataParser:
 
 	def parseData(self):
 
+		collections = self.getCollections()
+
 		basic_url = 'https://akcy.myshopify.com/admin/'
 		basic_auth = ('f3a40b28e31d2191884e5a251ee2dd70', 'a38fc90b6236e0b6d30bb01669018409')
 
@@ -38,14 +40,17 @@ class DataParser:
 					s = data["title"][1:]
 					tags = s.split('>')
 
-
 				img = self.fixImg(data["default_product_image"])
 				image = self.fixImg(data["image"])
 
 				sid = str(data["collection_id"])
 
+				method = "put"
+				if sid not in collections:
+					method = "remove"
+
 				parsed_data = {
-					"put": "id:hmazing:collection::" + sid,
+					method: "id:hmazing:collection::" + sid,
 					"fields": {
 						"id": sid,
 						"handle": data["handle"],
@@ -67,6 +72,25 @@ class DataParser:
 			page += 1
 
 		print(json.dumps(arr))
+
+
+	def getCollections(self):
+		uri = 'http://localhost:8080/search/?yql=select%20*from%20sources%20collection%20where%20memo=0|all(group(id)each(output(count())));&hits=0'
+		res = requests.get(uri)
+		datas = res.json()
+		collections = []
+		try:
+			for item in datas["root"]["children"][0]["children"][0]["children"]:
+				collections.append(item["value"])
+			pass
+		except Exception as e:
+			# raise
+			pass
+		else:
+			pass
+		finally:
+			pass
+		return collections
 
 
 	def fixImg(self, image):
