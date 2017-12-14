@@ -41,14 +41,17 @@ class DataParser:
 
 	def dictParse(self, cid, arrs, t):
 		for a in arrs:
-			if str(a) not in t:
-				t[str(a)] = {}
-				t[str(a)]['id'] = cid
-				t[str(a)]['name'] = str(a)
-				t[str(a)]['count'] = 0
-				t[str(a)]['children'] = {}
+			i = str(a)
+			if i not in t:
+				t[i] = {}
+				t[i]['id'] = cid
+				t[i]['name'] = str(a)
+				t[i]['children'] = {}
+				t[i]['count'] = 0
+				t[i]['len'] = 0
+				t[i]['checked'] = false
 			arrs.remove(a)
-			self.dictParse(cid, arrs, t[str(a)]['children'])
+			self.dictParse(cid, arrs, t[i]['children'])
 		return t
 
 
