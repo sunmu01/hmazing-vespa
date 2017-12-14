@@ -156,8 +156,7 @@ class DataParser:
 				cpid = col["product_id"]
 				if cpid not in unions:
 					unions[cpid] = []
-				else:
-					unions[cpid].append(col["collection_id"])
+				unions[cpid].append(col["collection_id"])
 
 		return unions
 
