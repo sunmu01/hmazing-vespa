@@ -49,7 +49,7 @@ class DataParser:
 				t[i]['children'] = {}
 				t[i]['count'] = 0
 				t[i]['len'] = 0
-				t[i]['checked'] = false
+				t[i]['checked'] = False
 			arrs.remove(a)
 			self.dictParse(cid, arrs, t[i]['children'])
 		return t
