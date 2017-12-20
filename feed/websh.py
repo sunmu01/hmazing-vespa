@@ -24,7 +24,7 @@ class Login:
 		user = json.loads(web.data())
 		if user['username'] != 'hmazing':
 			return None
-		if user['password'] != 'hmazing':
+		if user['password'] != 'Akcy2017':
 			return None
 		token = md5.new(user['username'] + user['password']).hexdigest()
 		return token
